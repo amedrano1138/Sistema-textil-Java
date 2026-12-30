@@ -1,0 +1,95 @@
+SISTEMA DE CONFECCIONES TEXTILES  -  POO 2026-2  (proyecto NetBeans / Java 21)
+
+CÓMO ABRIRLO
+  NetBeans > File > Open Project > seleccionar la carpeta SistemaTextil > Run (clase principal: gui.frmLogin).
+  Si NetBeans reclama el JDK, en Project Properties > Libraries elija el JDK que tenga instalado.
+
+USUARIOS DE EJEMPLO (se cargan en gestion/DatosIniciales.java)
+  admin  / admin123   -> Administrador
+  ventas / ventas123  -> Ejecutivo de Ventas
+  jefe   / jefe123    -> Jefe de Producción
+  Para iniciar con el sistema vacío borre la línea "DatosIniciales.cargar(sis)" de gui/frmLogin.java
+  (entonces deberá registrar antes un Administrador por código).
+
+PAQUETES (misma organización que la plantilla del curso)
+  clases       entidades: Prenda (abstracta) -> Polo, Jean, Casaca | Empleado (abstracta) -> Administrador,
+               EjecutivoVentas, JefeProduccion | Cliente (abstracta) -> Minorista, Mayorista,
+               Institucional | Comprobante (abstracta) -> Boleta, Factura | Pedido, DetallePedido, Empleado, Tela,
+               Insumo, ServicioAcabado, Paquete, Fecha, Constantes ...
+  interfaces   Autenticable (Empleado), Consultable <- Inventariable (Tela, Insumo; interfaz que extiende otra),
+               Facturable (Pedido, con método default), Imprimible (Pedido, Comprobante)
+  gestion      arreglos de objetos: GestionEmpleados, GestionModelos, GestionClientes, GestionTelas, GestionInsumos,
+               GestionServicios, GestionPaquetes, GestionPedidos (reglas RF05-RF07), Reportes (RF08), Sistema
+  gui          ventanas Swing (frmLogin, frmPrincipal, frmCrud y sus hijas, frmPedidoNuevo, frmSeguimiento, ...)
+  utilitario   Util, Acumulador, EscritorioPersonalizado
+
+REQUERIMIENTOS -> DÓNDE ESTÁN
+  RF01 Personal        gestion/GestionEmpleados + gui/frmEmpleados
+  RF02 Modelos         clases/Prenda, Polo, Jean, Casaca (calcularCostoProduccion polimórfico) + gui/frmModelos
+  RF03 Clientes        clases/Cliente y subclases (calcularDescuento polimórfico) + gui/frmClientes
+  RF04 Materia prima   gui/frmTelas, frmInsumos, frmServicios, frmPaquetes
+  RF05 Pedidos         gestion/GestionPedidos.validar() y registrar()  +  gui/frmPedidoNuevo
+  RF06 Estados         gestion/GestionPedidos (confirmar, iniciarCorte, avanzar, registrarDefectuosas,
+                       aprobarCalidad, despachar, cancelar)  +  gui/frmSeguimiento
+  RF07 Facturación     clases/Comprobante, Boleta, Factura + Pedido (interfaz Facturable)
+  RF08 Reportes        gestion/Reportes + gui/frmReportes
+  RF09 Seguridad       gui/frmLogin + menú por rol en gui/frmPrincipal + botones por rol en frmSeguimiento
+  RF10 Usabilidad      ventanas internas, frmStockTelas y frmTablero (pedidos activos por etapa)
+
+SUPUESTOS DE NEGOCIO (el enunciado no da el valor; cámbielos en clases/Constantes y en las subclases de Cliente)
+  Capacidad de planta: 300 prendas por día hábil (lunes a viernes)   Mayorista: 10 % desde 200 prendas
+  Institucional: 8 % del subtotal de prendas si el pedido lleva servicio de logo   IGV 18 %   Merma 5 %
+  La tela reservada por pedidos Registrados/Confirmados cuenta como no disponible para nuevos pedidos.
+
+TEMAS DE CLASE (semanas 5 a 10) -> DÓNDE SE VEN EN EL CÓDIGO
+  Clases, objetos, métodos    todas las clases de clases/ (atributos private/protected, constructor, get/set, toString)
+  Constructores sobrecargados clases/Pedido (Pedido() y Pedido(Cliente, Fecha)), clases/Fecha (Fecha() y Fecha(d,m,a))
+  Métodos sobrecargados       Pedido.agregarDetalle (2 formas), Util.soloDigitos (2 formas)
+  Atributos y métodos static  Pedido.siguienteNumero()/getTotalPedidos(), Comprobante.siguienteNumero()
+  Arreglo de objetos          cada clase de gestion/ guarda un X[] datos privado (agregar, buscar, quitar)
+  Recorrido: mayor y menor    GestionPedidos.pedidoMayorMonto() y pedidoMenorMonto() (se muestran en frmTablero)
+  Herencia, protected, super  Prenda/Cliente/Empleado/Comprobante y sus subclases
+  Clases abstractas           Prenda, Cliente, Empleado, Comprobante (métodos abstractos: calcularCostoProduccion,
+                              calcularDescuento, getRol, ...)
+  Polimorfismo                subclases que sobrescriben (@Override); frmPrincipal/frmSeguimiento preguntan
+                              puedeAdministrar()/puedeVender()/puedeProducir() sin comparar textos
+  Interfaces, default, instanceof   ver paquete interfaces; instanceof en frmModelos, frmPaquetes, frmPedidoNuevo
+
+CÓDIGO ELEMENTAL QUE SE USA Y NO ESTÁ EN LAS DIAPOSITIVAS (si el profesor pregunta, es lo básico de Fundamentos)
+  if/else, for, while, operador ternario (? :), Integer.parseInt / Double.parseDouble (solo después de validar),
+  String.format y printf, Math.min/max, split("/") y split(";"), java.util.Calendar (solo para saber la fecha de hoy),
+  y la API de Swing (la plantilla del curso ya trae EscritorioPersonalizado y los iconos).
+  NO se usa: lambdas, try/catch/throw, switch, for-each, StringBuilder, ArrayList, enum, genéricos propios,
+  clases anónimas, java.time, streams.
+
+CAMBIOS DE COMPORTAMIENTO RESPECTO A LA VERSIÓN ANTERIOR
+  - En Empleados el rol ya no se cambia al actualizar (el rol es la clase del objeto): elimine y vuelva a registrar.
+  - El Tablero se refresca con su botón "Actualizar" (ya no lo hace solo al activarse la ventana).
+  - Los errores de validación se devuelven como texto (return "mensaje") en lugar de lanzar excepciones.
+
+PRUEBA DE LÓGICA SIN VENTANAS
+  La clase pruebas/PruebaLogica.java contiene un recorrido de demostración por consola: rechazos,
+  pedido válido, reserva de materiales, estados, control de calidad, factura, cancelación y reportes.
+  Está configurada como fuente de prueba del proyecto NetBeans (test.src.dir=pruebas). Para ejecutarla,
+  abra el archivo en NetBeans y elija Run File. El programa imprime los resultados; no usa un framework
+  de pruebas ni verifica resultados con aserciones. No se afirma que esta demostración se haya ejecutado
+  en el entorno de preparación de esta entrega.
+
+LIMITACIONES QUE DEBEN CONSIDERARSE
+  - Los datos de ejemplo y los registros se guardan en arreglos de objetos en memoria; al cerrar el
+    sistema se pierden. No se incorporó base de datos, ArrayList ni persistencia externa.
+  - El modelo Prenda solo permite asociar un tipo de insumo y una cantidad por prenda. Si un modelo
+    requiere varios avíos simultáneos, el modelo actual no los representa todos por separado.
+  - ServicioAcabado no registra costo de producción. Por eso el reporte de ingresos/margen no puede
+    calcular el costo ni el margen real de servicios, y el costo de servicios dentro de paquetes tampoco
+    está incluido en el costo calculado del paquete. El propio reporte muestra esta limitación.
+  - El informe actualizado deja las pruebas de interfaz pendientes de ejecución y captura en NetBeans.
+    No se incluyen capturas inventadas ni resultados no observados.
+
+CAMBIOS DE REVISIÓN (30/11/2026)
+  - El pedido guarda la fecha de inicio de corte para filtrar producción y consumo por esa etapa.
+  - La facturación y la pantalla de pedido usan los precios capturados en las líneas al registrar el pedido.
+  - La validación de defectuosas rechaza tallas inválidas sin intentar acceder a un índice fuera del arreglo.
+  - El total del reporte de stock cuenta registros bajo mínimo; no suma metros de tela con unidades de insumos.
+  - Se agregaron validaciones de estructura de pedido y protecciones para no cambiar definiciones de materiales
+    que están siendo utilizadas por pedidos activos.

@@ -1,0 +1,23 @@
+digraph Paquetes {
+  graph [rankdir=TB, bgcolor="white", pad="0.18", nodesep="0.42", ranksep="0.65", splines=polyline, fontname="Arial", fontsize=16, label="SISTEMA TEXTIL | Paquetes y servicios", labelloc=t];
+  node [shape=plain, fontname="Arial", fontsize=9];
+  edge [fontname="Arial", fontsize=8, color="#425466", arrowsize=0.65];
+
+  Pedido [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DCEAF7"><B>Pedido</B></TD></TR></TABLE>>];
+  LineaPaquete [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#EEF4FA"><B>LineaPaquete</B></TD></TR><TR><TD ALIGN="LEFT">cantidad, precioUnit, costoUnit</TD></TR></TABLE>>];
+  Paquete [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DCEAF7"><B>Paquete</B></TD></TR><TR><TD ALIGN="LEFT">codigo, nombre, precioPromocional<BR/>items[], servicios[]</TD></TR><TR><TD ALIGN="LEFT">totalPrendas(), mismoContenido()</TD></TR></TABLE>>];
+  ItemPaquete [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#EEF4FA"><B>ItemPaquete</B></TD></TR><TR><TD ALIGN="LEFT">prenda, talla, color, cantidad</TD></TR></TABLE>>];
+  Prenda [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DCEAF7"><B>Prenda</B></TD></TR><TR><TD ALIGN="LEFT">modelo de la jerarquía Prenda</TD></TR></TABLE>>];
+  ServicioAcabado [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DCEAF7"><B>ServicioAcabado</B></TD></TR><TR><TD ALIGN="LEFT">codigo, nombre, precioPorPrenda, esLogo</TD></TR></TABLE>>];
+  LineaServicio [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#EEF4FA"><B>LineaServicio</B></TD></TR><TR><TD ALIGN="LEFT">servicio, cantidad, precioUnit</TD></TR></TABLE>>];
+
+  {rank=same; LineaPaquete; LineaServicio;}
+  {rank=same; ItemPaquete; ServicioAcabado;}
+  Pedido -> LineaPaquete [dir=both, arrowtail=diamond, arrowhead=none, label="0..10"];
+  LineaPaquete -> Paquete [dir=none, label="refiere a 1 paquete"];
+  Paquete -> ItemPaquete [dir=both, arrowtail=diamond, arrowhead=none, label="1..10 prendas"];
+  ItemPaquete -> Prenda [dir=none, label="refiere a 1 modelo"];
+  Paquete -> ServicioAcabado [dir=none, label="0..5 servicios"];
+  Pedido -> LineaServicio [dir=both, arrowtail=diamond, arrowhead=none, label="0..10"];
+  LineaServicio -> ServicioAcabado [dir=none, label="refiere a 1 servicio"];
+}

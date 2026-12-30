@@ -1,0 +1,21 @@
+digraph Inventario {
+  graph [rankdir=TB, bgcolor="white", pad="0.18", nodesep="0.45", ranksep="0.62", splines=polyline, fontname="Arial", fontsize=16, label="SISTEMA TEXTIL | Inventario e interfaces", labelloc=t];
+  node [shape=plain, fontname="Arial", fontsize=9];
+  edge [fontname="Arial", fontsize=8, color="#425466", arrowsize=0.65];
+
+  Consultable [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E3F2E4"><B>&lt;&lt;interface&gt;&gt;<BR/>Consultable</B></TD></TR><TR><TD ALIGN="LEFT">getCodigo(), getDescripcion()</TD></TR></TABLE>>];
+  Inventariable [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E3F2E4"><B>&lt;&lt;interface&gt;&gt;<BR/>Inventariable</B></TD></TR><TR><TD ALIGN="LEFT">getUnidad(), getStock()<BR/>getStockMinimo(), descontar()</TD></TR></TABLE>>];
+  Tela [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEAF7"><B>Tela</B></TD></TR><TR><TD ALIGN="LEFT">codigo, tipo, color, metros<BR/>costoMetro, stockMinimo</TD></TR></TABLE>>];
+  Insumo [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEAF7"><B>Insumo</B></TD></TR><TR><TD ALIGN="LEFT">codigo, nombre, stock, stockMinimo</TD></TR></TABLE>>];
+  GestionPedidos [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEF4FA"><B>GestionPedidos</B></TD></TR><TR><TD ALIGN="LEFT">usa gestores de telas e insumos</TD></TR></TABLE>>];
+  GestionTelas [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEF4FA"><B>GestionTelas</B></TD></TR><TR><TD ALIGN="LEFT">Tela[] datos</TD></TR></TABLE>>];
+  GestionInsumos [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEF4FA"><B>GestionInsumos</B></TD></TR><TR><TD ALIGN="LEFT">Insumo[] datos</TD></TR></TABLE>>];
+
+  Tela -> Inventariable [style=dashed, arrowhead=empty, label="implementa"];
+  Insumo -> Inventariable [style=dashed, arrowhead=empty, label="implementa"];
+  Inventariable -> Consultable [style=dashed, arrowhead=empty, label="extiende"];
+  GestionPedidos -> GestionTelas [dir=none, label="consulta stock"];
+  GestionPedidos -> GestionInsumos [dir=none, label="consulta stock"];
+  GestionTelas -> Tela [dir=both, arrowtail=diamond, arrowhead=none, label="arreglo de objetos"];
+  GestionInsumos -> Insumo [dir=both, arrowtail=diamond, arrowhead=none, label="arreglo de objetos"];
+}

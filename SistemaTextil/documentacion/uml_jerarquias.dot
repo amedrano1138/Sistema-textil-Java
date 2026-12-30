@@ -1,0 +1,67 @@
+digraph Jerarquias {
+  graph [rankdir=TB, bgcolor="white", pad="0.20", nodesep="0.35", ranksep="0.48", splines=ortho, fontname="Arial", fontsize=18, label="SISTEMA TEXTIL | Jerarquías de clases", labelloc=t];
+  node [shape=plain, fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=9, color="#425466", arrowsize=0.75];
+
+  subgraph cluster_empleado {
+    label="Personal y autenticación"; color="#CBD5E1"; style="rounded"; fontname="Arial"; fontsize=12;
+    Empleado [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEAF7"><B>&lt;&lt;abstract&gt;&gt;<BR/>Empleado</B></TD></TR><TR><TD ALIGN="LEFT">dni, nombres, apellidos<BR/>usuario, clave</TD></TR><TR><TD ALIGN="LEFT">getRol()<BR/>validarCredenciales()<BR/>puedeAdministrar(), puedeVender(), puedeProducir()</TD></TR></TABLE>>];
+    Administrador [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEF4FA"><B>Administrador</B></TD></TR><TR><TD ALIGN="LEFT">puedeAdministrar() = true</TD></TR></TABLE>>];
+    EjecutivoVentas [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEF4FA"><B>EjecutivoVentas</B></TD></TR><TR><TD ALIGN="LEFT">puedeVender() = true</TD></TR></TABLE>>];
+    JefeProduccion [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEF4FA"><B>JefeProduccion</B></TD></TR><TR><TD ALIGN="LEFT">puedeProducir() = true</TD></TR></TABLE>>];
+    {rank=same; Administrador; EjecutivoVentas; JefeProduccion;}
+    Administrador -> Empleado [arrowhead=empty];
+    EjecutivoVentas -> Empleado [arrowhead=empty];
+    JefeProduccion -> Empleado [arrowhead=empty];
+  }
+
+  subgraph cluster_cliente {
+    label="Tipos de cliente"; color="#CBD5E1"; style="rounded"; fontname="Arial"; fontsize=12;
+    Cliente [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEAF7"><B>&lt;&lt;abstract&gt;&gt;<BR/>Cliente</B></TD></TR><TR><TD ALIGN="LEFT">documento, nombre, telefono<BR/>correo, direccion</TD></TR><TR><TD ALIGN="LEFT">getTipo()<BR/>calcularDescuento()</TD></TR></TABLE>>];
+    Minorista [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEF4FA"><B>Minorista</B></TD></TR><TR><TD ALIGN="LEFT">descuento = 0</TD></TR></TABLE>>];
+    Mayorista [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEF4FA"><B>Mayorista</B></TD></TR><TR><TD ALIGN="LEFT">10 % desde 200 prendas*</TD></TR></TABLE>>];
+    Institucional [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEF4FA"><B>Institucional</B></TD></TR><TR><TD ALIGN="LEFT">8 % si el pedido incluye logo*</TD></TR></TABLE>>];
+    {rank=same; Minorista; Mayorista; Institucional;}
+    Minorista -> Cliente [arrowhead=empty];
+    Mayorista -> Cliente [arrowhead=empty];
+    Institucional -> Cliente [arrowhead=empty];
+  }
+
+  subgraph cluster_prenda {
+    label="Modelos de prendas"; color="#CBD5E1"; style="rounded"; fontname="Arial"; fontsize=12;
+    Prenda [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEAF7"><B>&lt;&lt;abstract&gt;&gt;<BR/>Prenda</B></TD></TR><TR><TD ALIGN="LEFT">codigo, nombre, tipoTela<BR/>consumo[4], minutosConfeccion<BR/>precioVenta, costoCostura, estado</TD></TR><TR><TD ALIGN="LEFT">getTipo()<BR/>calcularCostoProduccion(talla, costoMetro)</TD></TR></TABLE>>];
+    Polo [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEF4FA"><B>Polo</B></TD></TR><TR><TD ALIGN="LEFT">tela + costura</TD></TR></TABLE>>];
+    Jean [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEF4FA"><B>Jean</B></TD></TR><TR><TD ALIGN="LEFT">costoLavado</TD></TR></TABLE>>];
+    Casaca [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEF4FA"><B>Casaca</B></TD></TR><TR><TD ALIGN="LEFT">costoForro, costoAvios</TD></TR></TABLE>>];
+    {rank=same; Polo; Jean; Casaca;}
+    Polo -> Prenda [arrowhead=empty];
+    Jean -> Prenda [arrowhead=empty];
+    Casaca -> Prenda [arrowhead=empty];
+  }
+
+  subgraph cluster_comprobante {
+    label="Comprobantes"; color="#CBD5E1"; style="rounded"; fontname="Arial"; fontsize=12;
+    Comprobante [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCEAF7"><B>&lt;&lt;abstract&gt;&gt;<BR/>Comprobante</B></TD></TR><TR><TD ALIGN="LEFT">numero, fecha, subtotal, descuento<BR/>igv, total, adelanto, saldo</TD></TR><TR><TD ALIGN="LEFT">getTipo(), getSerie(), imprimir()</TD></TR></TABLE>>];
+    Boleta [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEF4FA"><B>Boleta</B></TD></TR><TR><TD ALIGN="LEFT">serie B001</TD></TR></TABLE>>];
+    Factura [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#EEF4FA"><B>Factura</B></TD></TR><TR><TD ALIGN="LEFT">ruc, razonSocial<BR/>serie F001</TD></TR></TABLE>>];
+    {rank=same; Boleta; Factura;}
+    Boleta -> Comprobante [arrowhead=empty];
+    Factura -> Comprobante [arrowhead=empty];
+  }
+
+  subgraph cluster_interfaces {
+    label="Interfaces del modelo"; color="#CBD5E1"; style="rounded"; fontname="Arial"; fontsize=12;
+    Autenticable [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E3F2E4"><B>&lt;&lt;interface&gt;&gt;<BR/>Autenticable</B></TD></TR><TR><TD ALIGN="LEFT">validarCredenciales()</TD></TR></TABLE>>];
+    Facturable [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E3F2E4"><B>&lt;&lt;interface&gt;&gt;<BR/>Facturable</B></TD></TR><TR><TD ALIGN="LEFT">calcularSubtotal(), calcularIGV()<BR/>calcularTotal()</TD></TR></TABLE>>];
+    Imprimible [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E3F2E4"><B>&lt;&lt;interface&gt;&gt;<BR/>Imprimible</B></TD></TR><TR><TD ALIGN="LEFT">imprimir()</TD></TR></TABLE>>];
+    Consultable [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E3F2E4"><B>&lt;&lt;interface&gt;&gt;<BR/>Consultable</B></TD></TR><TR><TD ALIGN="LEFT">getCodigo(), getDescripcion()</TD></TR></TABLE>>];
+    Inventariable [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#E3F2E4"><B>&lt;&lt;interface&gt;&gt;<BR/>Inventariable</B></TD></TR><TR><TD ALIGN="LEFT">getUnidad(), getStock()<BR/>getStockMinimo(), descontar()</TD></TR></TABLE>>];
+    Inventariable -> Consultable [style=dashed, arrowhead=empty, label="extiende"];
+  }
+  Empleado -> Autenticable [style=dashed, arrowhead=empty, label="implementa"];
+  Comprobante -> Imprimible [style=dashed, arrowhead=empty, label="implementa"];
+  {rank=same; Empleado; Cliente;}
+  {rank=same; Prenda; Comprobante;}
+  Empleado -> Prenda [style=invis, weight=80];
+  Cliente -> Comprobante [style=invis, weight=80];
+}

@@ -1,0 +1,29 @@
+digraph Pedido {
+  graph [rankdir=TB, bgcolor="white", pad="0.18", nodesep="0.35", ranksep="0.55", splines=polyline, fontname="Arial", fontsize=16, label="SISTEMA TEXTIL | Pedido y comprobante", labelloc=t];
+  node [shape=plain, fontname="Arial", fontsize=9];
+  edge [fontname="Arial", fontsize=8, color="#425466", arrowsize=0.65];
+
+  Pedido [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DCEAF7"><B>Pedido</B></TD></TR><TR><TD ALIGN="LEFT">numero, fechas, estado, adelanto<BR/>detalles[], servicios[], paquetes[], historial[]</TD></TR><TR><TD ALIGN="LEFT">validación del total, facturación y cambio de estado</TD></TR></TABLE>>];
+  Cliente [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DCEAF7"><B>Cliente</B></TD></TR><TR><TD ALIGN="LEFT">documento, nombre, tipo</TD></TR></TABLE>>];
+  Empleado [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DCEAF7"><B>Empleado</B></TD></TR><TR><TD ALIGN="LEFT">ejecutivo, jefe de producción</TD></TR></TABLE>>];
+  Fecha [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DCEAF7"><B>Fecha</B></TD></TR><TR><TD ALIGN="LEFT">dia, mes, anio</TD></TR></TABLE>>];
+  Comprobante [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#DCEAF7"><B>&lt;&lt;abstract&gt;&gt; Comprobante</B></TD></TR><TR><TD ALIGN="LEFT">numero, fecha, pedido<BR/>subtotal, descuento, IGV, total<BR/>adelanto, saldo</TD></TR><TR><TD ALIGN="LEFT">Boleta y Factura heredan de esta clase</TD></TR></TABLE>>];
+  DetallePedido [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#EEF4FA"><B>DetallePedido</B></TD></TR><TR><TD ALIGN="LEFT">prenda, color, talla, cantidad<BR/>precioUnit, costoUnit</TD></TR></TABLE>>];
+  LineaServicio [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#EEF4FA"><B>LineaServicio</B></TD></TR><TR><TD ALIGN="LEFT">servicio, cantidad, precioUnit<BR/>logo (valor capturado)</TD></TR></TABLE>>];
+  LineaPaquete [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#EEF4FA"><B>LineaPaquete</B></TD></TR><TR><TD ALIGN="LEFT">paquete, cantidad, precioUnit, costoUnit</TD></TR></TABLE>>];
+  Facturable [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#E3F2E4"><B>&lt;&lt;interface&gt;&gt;<BR/>Facturable</B></TD></TR><TR><TD ALIGN="LEFT">calcularSubtotal(), calcularIGV()<BR/>calcularTotal()</TD></TR></TABLE>>];
+  Imprimible [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#E3F2E4"><B>&lt;&lt;interface&gt;&gt;<BR/>Imprimible</B></TD></TR><TR><TD ALIGN="LEFT">imprimir()</TD></TR></TABLE>>];
+
+  {rank=same; Cliente; Empleado; Fecha; Comprobante;}
+  {rank=same; DetallePedido; LineaServicio; LineaPaquete;}
+  Pedido -> Cliente [dir=none, label="1 cliente"];
+  Pedido -> Empleado [dir=none, label="0..1 ejecutivo; 0..1 jefe"];
+  Pedido -> Fecha [dir=none, label="1..4 fechas"];
+  Pedido -> Comprobante [dir=none, label="0..1 comprobante"];
+  Pedido -> DetallePedido [dir=both, arrowtail=diamond, arrowhead=none, label="0..40"];
+  Pedido -> LineaServicio [dir=both, arrowtail=diamond, arrowhead=none, label="0..10"];
+  Pedido -> LineaPaquete [dir=both, arrowtail=diamond, arrowhead=none, label="0..10"];
+  Pedido -> Facturable [style=dashed, arrowhead=empty, label="implementa"];
+  Pedido -> Imprimible [style=dashed, arrowhead=empty, label="implementa"];
+  Comprobante -> Imprimible [style=dashed, arrowhead=empty, label="implementa"];
+}
